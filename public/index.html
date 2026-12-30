@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number Guessing Game</title>
+  <meta name="description" content="I'm thinking of a number. Guess it in as few attempts as you can.">
+  <meta name="theme-color" content="#1d5547">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Number Guessing Game</h1>
+      <fieldset class="levels">
+        <legend>Level</legend>
+        <label><input type="radio" name="level" value="easy"><span>Easy</span></label>
+        <label><input type="radio" name="level" value="classic" checked><span>Classic</span></label>
+        <label><input type="radio" name="level" value="hard"><span>Hard</span></label>
+      </fieldset>
+    </header>
+
+    <div class="message" role="status">
+      <p id="message">I'm thinking of a number</p>
+      <p id="detail"></p>
+    </div>
+
+    <!-- Clicking the tape is a shortcut for typing a number, so it is hidden from screen readers. -->
+    <div class="tape" id="tape" aria-hidden="true">
+      <div class="scale" id="scale">
+        <svg id="ticks" preserveAspectRatio="none"></svg>
+        <div id="labels"></div>
+        <div class="ruled-out" id="ruled-low"></div>
+        <div class="ruled-out high" id="ruled-high"></div>
+        <div id="marks"></div>
+      </div>
+    </div>
+
+    <div class="desk">
+      <section class="play" aria-label="Your guess">
+        <form id="guess-form" novalidate>
+          <label for="guess">Enter your number</label>
+          <div class="entry">
+            <input id="guess" type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-describedby="error">
+            <button type="submit" class="primary">Guess</button>
+          </div>
+          <p id="error" class="error" role="alert"></p>
+          <button type="button" id="hint" class="plain">Use a hint (costs 1 attempt)</button>
+        </form>
+        <button type="button" id="again" class="primary" hidden>Play again</button>
+        <ul id="hints" class="hints" aria-label="Hints"></ul>
+      </section>
+
+      <section class="record" aria-label="This round">
+        <dl>
+          <div><dt>Attempts</dt><dd id="attempts">0</dd></div>
+          <div><dt>Best score</dt><dd id="best">None yet</dd></div>
+        </dl>
+        <h2>Your guesses</h2>
+        <p id="no-guesses">Nothing yet. The middle of the tape is a good place to start.</p>
+        <ol id="guesses"></ol>
+      </section>
+    </div>
+  </main>
+  <noscript><p class="noscript">This game needs JavaScript. Turn it on in your browser to play.</p></noscript>
+</body>
+</html>
